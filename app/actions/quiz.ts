@@ -10,6 +10,28 @@ import {
   type ArchetypeId,
   type ArchetypeIndicators,
 } from '@/lib/quiz-logic';
+import { QUIZ_ORIGIN_OPTIONS } from '@/lib/constants';
+
+export type QuizMeta = {
+  origen?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+};
+
+const ORIGIN_IDS = new Set<string>(QUIZ_ORIGIN_OPTIONS.map((o) => o.id));
+
+function cleanMeta(meta?: QuizMeta): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!meta) return out;
+  if (meta.origen && ORIGIN_IDS.has(meta.origen)) out.origen = meta.origen;
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as const) {
+    const v = meta[key];
+    if (typeof v === 'string' && v.trim()) out[key] = v.trim().slice(0, 100);
+  }
+  return out;
+}
 
 export type SubmitQuizResult =
   | { ok: true; archetype: string; indicadores: ArchetypeIndicators }
@@ -17,7 +39,8 @@ export type SubmitQuizResult =
 
 export async function submitQuiz(
   email: string,
-  answers: Record<string, string>
+  answers: Record<string, string>,
+  meta?: QuizMeta
 ): Promise<SubmitQuizResult> {
   const trimmed = email?.trim();
   if (!trimmed || !trimmed.includes('@')) {
@@ -34,7 +57,8 @@ export async function submitQuiz(
   await prisma.quizSubmission.create({
     data: {
       email: trimmed,
-      answers: answers as object,
+      // El origen y los UTM se guardan junto a las respuestas, pero no entran en el cálculo del resultado.
+      answers: { ...answers, ...cleanMeta(meta) } as object,
       archetype,
     },
   });
