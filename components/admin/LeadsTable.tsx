@@ -3,7 +3,7 @@
 import { Fragment, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, ChevronRight, Mail, Trash2 } from 'lucide-react';
-import { QUIZ_QUESTIONS } from '@/lib/constants';
+import { QUIZ_QUESTIONS, QUIZ_ORIGIN_OPTIONS } from '@/lib/constants';
 import { ARCHETYPES_FULL, type ArchetypeId } from '@/lib/quiz-logic';
 import { deleteQuizSubmission } from '@/app/actions/quiz';
 
@@ -119,6 +119,11 @@ export default function LeadsTable({ leads }: { leads: Lead[] }) {
                     <tr className="bg-bg border-b border-white/10">
                       <td colSpan={5} className="py-4 px-6">
                         <div className="pl-6 border-l-2 border-primary/30">
+                          <p className="font-body text-sm text-text-muted mb-3">
+                            <span className="font-subtitle text-primary text-xs tracking-widest uppercase mr-2">Origen:</span>
+                            {QUIZ_ORIGIN_OPTIONS.find((o) => o.id === answers.origen)?.label ?? '—'}
+                            {answers.utm_source ? ` · ${answers.utm_source}` : ''}
+                          </p>
                           <p className="font-subtitle text-primary text-xs tracking-widest mb-3 uppercase">
                             Respuestas por pregunta
                           </p>
