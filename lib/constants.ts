@@ -227,3 +227,16 @@ export const AUDIO_PROTOCOLS = [
 export function getAudioByArchetype(archetype: keyof typeof ARCHETYPES) {
   return AUDIO_PROTOCOLS.find(audio => audio.archetype === archetype) || AUDIO_PROTOCOLS[0];
 }
+
+// Pregunta de atribución al final del test (no cuenta para el resultado).
+export const QUIZ_ORIGIN_OPTIONS = [
+  { id: 'audio', label: 'Un audio o frecuencia para escuchar' },
+  { id: 'theta', label: 'Un video corto sobre ondas theta' },
+  { id: 'reconocimiento', label: 'Un video que describía cómo me sentía' },
+  { id: 'infografia', label: 'Una imagen con información (infografía)' },
+  { id: 'practicas', label: 'Un video con prácticas (como mindfulness)' },
+  { id: 'no_video', label: 'No llegué por un video (búsqueda, recomendación…)' },
+  { id: 'otro', label: 'Otro / no recuerdo' },
+] as const;
+
+export type QuizOriginId = (typeof QUIZ_ORIGIN_OPTIONS)[number]['id'];
