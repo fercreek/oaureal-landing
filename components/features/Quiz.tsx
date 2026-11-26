@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
-import { QUIZ_QUESTIONS, QUIZ_MOTIVATION_CARDS } from '@/lib/constants';
+import { QUIZ_QUESTIONS, QUIZ_MOTIVATION_CARDS, QUIZ_ORIGIN_OPTIONS } from '@/lib/constants';
 import { submitQuiz } from '@/app/actions/quiz';
 
 export type QuizCompletePayload = { archetype: string; indicadores: Record<string, { value: number; status: string; trend: string }>; email: string };
@@ -21,6 +21,32 @@ export default function Quiz({ onComplete }: QuizProps) {
   const [currentMotivation, setCurrentMotivation] = useState<typeof QUIZ_MOTIVATION_CARDS[0] | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [askOrigin, setAskOrigin] = useState(false);
+
+  const readUtms = () => {
+    const out: Record<string, string> = {};
+    if (typeof window === 'undefined') return out;
+    const params = new URLSearchParams(window.location.search);
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+      const v = params.get(key);
+      if (v) out[key] = v;
+    }
+    return out;
+  };
+
+  const handleOrigin = async (origen: string) => {
+    setSubmitError(null);
+    setSubmitting(true);
+    window.gtag?.('event', 'test_origin', { origen });
+    const result = await submitQuiz(email.trim(), responses, { origen, ...readUtms() });
+    setSubmitting(false);
+    if (result.ok) {
+      window.gtag?.('event', 'test_completed');
+      onComplete({ archetype: result.archetype, indicadores: result.indicadores, email: email.trim() });
+    } else {
+      setSubmitError(result.error);
+    }
+  };
 
   const handleAnswer = async (val: string) => {
     const questionId = `p${step + 1}`;
@@ -36,15 +62,8 @@ export default function Quiz({ onComplete }: QuizProps) {
     } else if (step < QUIZ_QUESTIONS.length - 1) {
       setStep(step + 1);
     } else {
-      setSubmitting(true);
-      const result = await submitQuiz(email.trim(), newResponses);
-      setSubmitting(false);
-      if (result.ok) {
-        window.gtag?.('event', 'test_completed');
-        onComplete({ archetype: result.archetype, indicadores: result.indicadores, email: email.trim() });
-      } else {
-        setSubmitError(result.error);
-      }
+      // Última pregunta del test: antes de mostrar el resultado, preguntamos cómo llegó.
+      setAskOrigin(true);
     }
   };
 
@@ -129,6 +148,45 @@ export default function Quiz({ onComplete }: QuizProps) {
             </button>
           </motion.div>
         </AnimatePresence>
+      </div>
+    );
+  }
+
+  if (askOrigin) {
+    return (
+      <div className="max-w-xl mx-auto p-8">
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="min-h-[350px]"
+        >
+          <p className="text-primary text-xs font-subtitle tracking-widest mb-2">
+            UNA ÚLTIMA PREGUNTA
+          </p>
+          <h4 className="text-2xl text-white mb-2 font-title">
+            ¿Qué tipo de video te trajo aquí?
+          </h4>
+          <p className="text-text-muted text-sm mb-8 font-body">
+            No cambia tu resultado. Nos ayuda a saber qué contenido te resulta útil.
+          </p>
+          {submitError && (
+            <p className="text-red-400 text-sm mb-4 font-body">{submitError}</p>
+          )}
+          <div className="space-y-3">
+            {QUIZ_ORIGIN_OPTIONS.map((opt) => (
+              <motion.button
+                key={opt.id}
+                disabled={submitting}
+                whileHover={submitting ? undefined : { scale: 1.02, x: 5 }}
+                whileTap={submitting ? undefined : { scale: 0.98 }}
+                onClick={() => handleOrigin(opt.id)}
+                className="w-full text-left p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-primary hover:bg-primary/10 transition-all text-text-muted font-body disabled:opacity-60"
+              >
+                {opt.label}
+              </motion.button>
+            ))}
+          </div>
+        </motion.div>
       </div>
     );
   }
