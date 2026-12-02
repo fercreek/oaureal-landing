@@ -52,7 +52,7 @@
      ```
    - Reemplaza `[YOUR-PASSWORD]` con la **Database password** del paso 1.
    - **Importante**: Debe terminar en `?pgbouncer=true` y usar el puerto **6543**.
-   - Ejemplo: `postgresql://postgres:xkh_jep0ahk%21dbr8MQM@db.bwurpiislnbvpehdpapv.supabase.co:6543/postgres?pgbouncer=true`
+   - Ejemplo: `postgresql://postgres:[YOUR-PASSWORD]@db.bwurpiislnbvpehdpapv.supabase.co:6543/postgres?pgbouncer=true`
    - ⚠️ Si la contraseña tiene caracteres especiales (como `!`), deben estar URL-encoded (`!` → `%21`).
 
 4. **`DIRECT_URL`** (Direct connection para migraciones):
@@ -62,7 +62,7 @@
      postgresql://postgres:[YOUR-PASSWORD]@db.xxxxx.supabase.co:5432/postgres
      ```
    - Reemplaza `[YOUR-PASSWORD]` con la misma contraseña (también URL-encoded si tiene caracteres especiales).
-   - Ejemplo: `postgresql://postgres:xkh_jep0ahk%21dbr8MQM@db.bwurpiislnbvpehdpapv.supabase.co:5432/postgres`
+   - Ejemplo: `postgresql://postgres:[YOUR-PASSWORD]@db.bwurpiislnbvpehdpapv.supabase.co:5432/postgres`
 
 #### 1.4 Crear Usuario Admin
 
