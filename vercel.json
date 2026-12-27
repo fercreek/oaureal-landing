@@ -1,0 +1,3 @@
+{
+  "git": { "deploymentEnabled": { "fix/security-next-1227": false } }
+}
