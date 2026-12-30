@@ -8,21 +8,21 @@ export const metadata: Metadata = {
   description:
     "OA = Onda Aureal. REAL = resultados verificables. Conoce la ciencia y la filosofía detrás de Oaureal y sus protocolos de audio binaural para regular el sistema nervioso.",
   alternates: {
-    canonical: "https://oaureal.com/sobre-oaureal",
+    canonical: "https://www.oaureal.com/sobre-oaureal",
   },
 };
 
 const aboutJsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": "https://oaureal.com/sobre-oaureal",
-  url: "https://oaureal.com/sobre-oaureal",
+  "@id": "https://www.oaureal.com/sobre-oaureal",
+  url: "https://www.oaureal.com/sobre-oaureal",
   name: "Sobre Oaureal: Tu Sistema Nervioso es Entrenable",
   description:
     "OA = Onda Aureal. REAL = resultados verificables. Conoce la ciencia y la filosofía detrás de Oaureal y sus protocolos de audio binaural.",
   inLanguage: "es-MX",
   publisher: {
-    "@id": "https://oaureal.com/#organization",
+    "@id": "https://www.oaureal.com/#organization",
   },
 };
 

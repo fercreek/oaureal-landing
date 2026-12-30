@@ -56,7 +56,7 @@ async function BlogPostContent({ slug }: { slug: string }) {
   }
   const contentHtml = renderTipTapContent(contentStr);
 
-  const BASE_URL = 'https://oaureal.com';
+  const BASE_URL = 'https://www.oaureal.com';
   const canonicalSlug = normalizeSlug(post.slug);
   const canonicalUrl = `${BASE_URL}/blog/${canonicalSlug}`;
   const imageUrl = post.coverImage?.startsWith('http') ? post.coverImage : post.coverImage ? `${BASE_URL}${post.coverImage.startsWith('/') ? '' : '/'}${post.coverImage}` : `${BASE_URL}/logo-white.png`;

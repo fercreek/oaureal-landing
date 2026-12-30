@@ -14,9 +14,9 @@ Los audios se entregan en WAV sin compresión, pensados para escucharse con aud�
 
 ## Productos / Servicios
 
-- Test de sistema nervioso (gratuito): cuestionario de 3 minutos que identifica el estado actual del sistema nervioso del usuario y recomienda un protocolo de audio. URL: https://oaureal.com/#quiz
-- Protocolos de audio binaural: programas de frecuencias específicas para enfoque, regulación o recuperación, organizados por planes/tiempo de acceso. URL: https://oaureal.com/#pricing
-- Oaureal Lab (blog): artículos sobre la ciencia detrás de la regulación del sistema nervioso, ondas cerebrales y audio binaural. URL: https://oaureal.com/blog
+- Test de sistema nervioso (gratuito): cuestionario de 3 minutos que identifica el estado actual del sistema nervioso del usuario y recomienda un protocolo de audio. URL: https://www.oaureal.com/#quiz
+- Protocolos de audio binaural: programas de frecuencias específicas para enfoque, regulación o recuperación, organizados por planes/tiempo de acceso. URL: https://www.oaureal.com/#pricing
+- Oaureal Lab (blog): artículos sobre la ciencia detrás de la regulación del sistema nervioso, ondas cerebrales y audio binaural. URL: https://www.oaureal.com/blog
 
 ## Para quién es
 
@@ -44,12 +44,12 @@ R: Los audios de Oaureal son WAV sin compresión, diseñados como entrenamiento 
 
 ## Contenido publicado
 
-El blog (Oaureal Lab) ya cubre en profundidad temas como: por qué no apaga la mente en la noche, cansancio mental que no se quita con vacaciones, vivir en alerta constante y sobrecarga interna, cansancio funcional (productivo pero agotado), por qué cuesta concentrarse, qué son los sonidos binaurales y qué son las ondas cerebrales. URL: https://oaureal.com/blog
+El blog (Oaureal Lab) ya cubre en profundidad temas como: por qué no apaga la mente en la noche, cansancio mental que no se quita con vacaciones, vivir en alerta constante y sobrecarga interna, cansancio funcional (productivo pero agotado), por qué cuesta concentrarse, qué son los sonidos binaurales y qué son las ondas cerebrales. URL: https://www.oaureal.com/blog
 
 ## Contacto y redes
 
-Sitio: https://oaureal.com
-Blog: https://oaureal.com/blog
+Sitio: https://www.oaureal.com
+Blog: https://www.oaureal.com/blog
 Instagram: https://www.instagram.com/oaureal
 TikTok: https://www.tiktok.com/@oaureal
 YouTube: https://youtube.com/@oaureal
