@@ -65,14 +65,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://oaureal.com"),
+  metadataBase: new URL("https://www.oaureal.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "es_MX",
-    url: "https://oaureal.com",
+    url: "https://www.oaureal.com",
     title: siteTitle,
     description: siteDescription,
     siteName: "Oaureal",
@@ -114,20 +114,20 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://oaureal.com/#website",
-      url: "https://oaureal.com",
+      "@id": "https://www.oaureal.com/#website",
+      url: "https://www.oaureal.com",
       name: "Oaureal",
       description: siteDescription,
       inLanguage: "es-MX",
       publisher: {
-        "@id": "https://oaureal.com/#organization",
+        "@id": "https://www.oaureal.com/#organization",
       },
     },
     {
       "@type": "Organization",
-      "@id": "https://oaureal.com/#organization",
+      "@id": "https://www.oaureal.com/#organization",
       name: "Oaureal Labs",
-      url: "https://oaureal.com",
+      url: "https://www.oaureal.com",
       sameAs: [
         "https://www.instagram.com/oaureal",
         "https://www.tiktok.com/@oaureal",
@@ -159,7 +159,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <head>
-        <link rel="sitemap" type="application/xml" href="https://oaureal.com/sitemap.xml" />
+        <link rel="sitemap" type="application/xml" href="https://www.oaureal.com/sitemap.xml" />
       </head>
       <body
         className={`antialiased bg-bg ${roboto.variable} ${cormorant.variable} ${exo.variable} ${libreBaskerville.variable}`}

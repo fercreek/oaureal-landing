@@ -14,7 +14,7 @@ export async function findPublishedPostBySlug(slug: string) {
   return posts.find((p) => normalizeSlug(p.slug) === normalized) ?? null;
 }
 
-const BASE_URL = 'https://oaureal.com';
+const BASE_URL = 'https://www.oaureal.com';
 
 export async function generateMetadata(slug: string) {
   const post = await findPublishedPostBySlug(slug);
